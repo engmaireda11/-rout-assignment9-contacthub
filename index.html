@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/all.min.css" />
+    <link rel="stylesheet" href="CSS/bootstrap.min.css" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/media.css" />
+  </head>
+  <body>
+    <header class="">
+      <div class="container px-4">
+        <nav class="d-flex align-items-center justify-content-between py-3">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="d-flex align-items-center justify-content-center logo text-white"
+            >
+              <i class="fa-solid fa-address-book"></i>
+            </div>
+            <div>
+              <h1 class="m-0 fs-4 fw-bold">Contact <span>Hub</span></h1>
+              <p class="m-0 fw-medium text-secondary fs-ss pr">
+                Smart Contact Manager
+              </p>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button
+              onclick="getContact()"
+              class="add border-0 text-white fw-semibold fa-sm lh-lg"
+            >
+              + Add <span>Contact</span>
+            </button>
+            <div class="ico d-flex align-items-center justify-content-center">
+              <i class="fa-solid fa-bell text-secondary"></i>
+            </div>
+            <div class="ico d-flex align-items-center justify-content-center">
+              <i class="fa-solid fa-gear text-secondary"></i>
+            </div>
+            <img src="images/avatar-4.jpg" alt="avatar-4" />
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div
+        id="gerContact"
+        class="layer d-flex justify-content-center align-items-center d-none"
+      >
+        <div class="bg-white card-contact rounded-4 position-relative">
+          <div
+            class="py-3 px-4 d-flex justify-content-between border-bottom position-sticky top-0 bg-white"
+          >
+            <h2 class="fs-5 fw-bold">Add New Contact</h2>
+            <button onclick="closeContact()" class="bg-transparent border-0">
+              <i class="fas fa-xmark text-secondary"></i>
+            </button>
+          </div>
+
+          <div class="p-4">
+            <div class="d-flex flex-column align-items-center gap-2">
+              <div
+                class="rounded-circle person text-white d-flex justify-content-center align-items-center fs-2"
+              >
+                <i class="fas fa-user"></i>
+              </div>
+              <label for="upload" class="uplbl fw-medium">
+                <i class="fas fa-camera text-secondary"></i> Change Photo</label
+              >
+              <input type="file" id="upload" hidden />
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl"
+                >Full Name <span class="cred">*</span></label
+              ><br />
+              <input
+                id="fullName"
+                oninput="validateInp(this)"
+                type="text"
+                placeholder="Enter Full Name"
+              />
+              <p class="d-none cred fs-ss mt-1">
+                Name should contain only letters and spaces (2-50 characters)
+              </p>
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl"
+                >Phone Number <span class="cred">*</span></label
+              ><br />
+              <input
+                id="number"
+                oninput="validateInp(this)"
+                type="tel"
+                placeholder="e.g .,01026171627"
+              />
+              <p class="d-none cred fs-ss mt-1">
+                Please enter a valid Egyptian phone number
+              </p>
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl">Email Address</label><br />
+              <input id="email" type="email" placeholder="name@example.com" />
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl">Address</label><br />
+              <input id="address" type="text" placeholder="Enter address" />
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl">Group</label>
+              <select name="" id="group">
+                <option value="">Select a group</option>
+                <option value="Family">Family</option>
+                <option value="Friend">Friends</option>
+                <option value="Work">Work</option>
+                <option value="School">School</option>
+                <option value="Athor">Athor</option>
+              </select>
+            </div>
+            <div class="input">
+              <label for="" class="fa-sm lbl">Note</label><br />
+              <textarea
+                name=""
+                id="notes"
+                placeholder="Add notes about this contact"
+              ></textarea>
+            </div>
+            <div class="input py-2">
+              <input
+                id="fav"
+                type="checkbox"
+                class="align-middle me-1"
+                value="favourite"
+              />
+              <label for="fav" class="fa-sm align-middle me-3 text-secondary">
+                <i class="fas fa-star text-warning"></i>
+                Favourite
+              </label>
+              <input
+                type="checkbox"
+                id="emergency"
+                class="align-middle me-1"
+                value="emergency"
+              />
+              <label for="emergency" class="fa-sm align-middle text-secondary">
+                <i class="fas fa-heart-pulse text-danger"></i>
+                Emergency
+              </label>
+            </div>
+            <div class="btns d-flex gap-3">
+              <button
+                onclick="closeContact()"
+                class="border-0 cancel w-50 text-secondary fw-medium"
+              >
+                Cancel
+              </button>
+              <button
+                id="mtbtn"
+                onclick="addContact()"
+                data-bs-toggle="modal"
+                data-bs-target="#myModal"
+                class="border-0 w-50 text-white fw-medium"
+              >
+                <i class="fas fa-check"></i> Save Contact
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section>
+        <div class="container px-4">
+          <div class="row g-3 align-items-center cards">
+            <div class="col-md-4 col-6">
+              <div class="w-100 d-flex align-items-center gap-4 bg-white count">
+                <div
+                  class="d-flex align-items-center justify-content-center icon text-white"
+                >
+                  <i class="fas fa-users"></i>
+                </div>
+                <div>
+                  <p class="m-0 text-secondary fs-ss fw-medium">TOTAL</p>
+                  <p id="total" class="m-0 fs-4 fw-bold">0</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="d-flex align-items-center gap-4 bg-white count w-100">
+                <div
+                  class="d-flex align-items-center justify-content-center icon text-white bg-yallow"
+                >
+                  <i class="fas fa-star"></i>
+                </div>
+                <div>
+                  <p class="m-0 text-secondary fs-ss fw-medium">FAVOURITES</p>
+                  <p id="FAVOURITES" class="m-0 fs-4 fw-bold">0</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="w-100 d-flex align-items-center gap-4 bg-white count">
+                <div
+                  class="d-flex align-items-center justify-content-center icon text-white bg-red"
+                >
+                  <i class="fas fa-heart-pulse"></i>
+                </div>
+                <div>
+                  <p class="m-0 text-secondary fs-ss fw-medium">EMERGENCY</p>
+                  <p id="emer" class="m-0 fs-4 fw-bold">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 col-xxl-9">
+              <div>
+                <h2 class="m-0 fw-bold">All Contacts</h2>
+                <p
+                  id="all"
+                  class="m-0 mb-3 fa-sm lh-lg text-secondary fw-medium"
+                >
+                  Manage and organize your 0 contacts
+                </p>
+                <div class="position-relative">
+                  <div class="position-absolute bottom-50 ms-2">
+                    <i class="fas fa-search text-secondary"></i>
+                  </div>
+                  <input
+                    type="search"
+                    name="search"
+                    id="search"
+                    placeholder="search by name ,phone ,email..."
+                    class="mb-4"
+                    oninput="searchontact()"
+                  />
+                </div>
+              </div>
+
+              <div class="contacts d-none" id="noperson">
+                <div
+                  class="no mx-auto mb-3 d-flex align-items-center justify-content-center fs-2"
+                >
+                  <i class="fa-solid fa-address-book"></i>
+                </div>
+                <p class="text-center fw-bold text-secondary m-0">
+                  No contacts found
+                </p>
+                <p class="text-center text-secondary m-0">
+                  Click "Add Contact" to get started
+                </p>
+              </div>
+             
+              <div class="row g-3" id="myrow">
+                <!-- <div class="col-6">
+                    <div class="info bg-white  rounded-4">
+                <div class="per">
+                    <div class="d-flex align-items-center gap-3 ">
+                   <div class="position-relative ">
+                         <div class=" d-flex justify-content-center align-items-center char text-white fw-bold">M
+                          
+                        </div>
+                        <div class="position-absolute star rounded-circle   d-flex align-items-center justify-content-center "><i class="fas fa-star"></i></div>
+                        <div class="position-absolute  rounded-circle hh  d-flex align-items-center justify-content-center "><i class="fas fa-heart-pulse"></i></div>
+                   </div>
+                    <div class="pt-1">
+                        <h3 class="m-0 fs-6  ">Mai</h3>
+                        <div class="d-flex align-items-center gap-1 mt-1">
+                            <div class="ph d-flex justify-content-center align-items-center rounded-3"> <i class="fas fa-phone "></i></div>
+                            <span class="fa-sm lh-lg text-secondary">01026171627</span>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center gap-1 mb-2">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 ph purple"><i class="fas fa-envelope"></i></div>
+                            <span class="fa-sm lh-lg text-secondary">maireda017@gmil.com</span>
+                        </div>
+                         <div class="d-flex align-items-center gap-1">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 ph green"><i class="fas fa-location-dot"></i></div>
+                            <span class="fa-sm lh-lg text-secondary">cairo</span>
+                        </div>
+                    </div>
+                    <div class="spans">
+                        <span class="py-1 px-2 purple fs-ss fw-medium">friend</span>
+                        <span class="py-1 px-2 red fs-ss fw-medium fw-medium " > <i class="fas fa-heart-pulse"></i>  Emergency</span>
+                    </div>
+                    
+                </div>
+                <div class="d-flex justify-content-between icons rounded-bottom-4">
+                    <div class="d-flex gap-2 ">
+                        <button class="border-0 green rounded-3 con "><i class="fas fa-phone"></i></button>
+                        <button class="border-0 purple rounded-3 con "><i class="fas fa-envelope"></i></button>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button class="border-0 con rounded-3"><i class="fa-regular fa-star text-secondary"></i></button>
+                        <button class="border-0 con rounded-3"><i class="fa-regular fa-heart text-secondary"></i></button>
+                        <button class="border-0 con rounded-3"><i class="fas fa-pen text-secondary "></i></button>
+                        <button class="border-0 con rounded-3"><i class="fas fa-trash text-secondary"></i></button>
+                    </div>
+                </div>
+                
+            </div>
+                </div>   -->
+              </div>
+            </div>
+            <div class="col-12 col-xxl-3">
+              <div class="rounded-4 bg-white favourite">
+                <div class="fav rounded-top-4 d-flex align-items-center gap-3">
+                  <div
+                    class="d-flex align-items-center justify-content-center bg-yallow text-white"
+                  >
+                    <i class="fas fa-star fa-sm"></i>
+                  </div>
+                  <div>
+                    <p class="m-0 fw-bold">Favorites</p>
+                    <p class="m-0 text-secondary fs-ss">
+                      Quick access to starred contacts
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pad" id="favNum">
+                  <div
+                    class="number mb-2 d-flex justify-content-between rounded-3"
+                  >
+                    <div class="d-flex gap-2 align-items-center">
+                      <div
+                        class="ch d-flex justify-content-center align-items-center text-white rounded-3"
+                      >
+                        M
+                      </div>
+                      <div>
+                        <h4 class="m-0 fa-sm lh-sm">mai</h4>
+                        <p class="m-0 fs-ss text-secondary">01026171627</p>
+                      </div>
+                    </div>
+                    <div
+                      class="green call d-flex justify-content-center align-items-center rounded-3 pp"
+                    >
+                      <i class="fas fa-phone"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nofav" id="nofav">
+                  <p class="m-0 text-secondary text-center fa-sm lh-lg">
+                    No favorites yet
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-4 bg-white favourite">
+                <div class="fav rounded-top-4 d-flex align-items-center gap-3">
+                  <div
+                    class="d-flex align-items-center justify-content-center bg-red text-white"
+                  >
+                    <i class="fas fa-heart-pulse fa-sm"></i>
+                  </div>
+                  <div>
+                    <p class="m-0 fw-bold">Emergency</p>
+                    <p class="m-0 text-secondary fs-ss">
+                      Important contacts for urgent calls
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pad" id="emerNum">
+                  <!-- <div class="number d-flex justify-content-between rounded-3 mb-2">
+                    <div class="d-flex gap-2 align-items-center" >
+                        <div class="ch d-flex justify-content-center  align-items-center text-white rounded-3">M</div>
+                        <div>
+                            <h4 class="m-0 fa-sm lh-sm">mai</h4>
+                            <p class="m-0 fs-ss text-secondary">01026171627</p>
+                        </div>
+                    </div>
+                    <div class="red d-flex justify-content-center align-items-center rounded-3 pp">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                </div> -->
+                </div>
+
+                <div class="nofav" id="noemer">
+                  <p class="m-0 text-secondary text-center fa-sm lh-lg">
+                    No emergency contacts
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="JS/index.js"></script>
+  </body>
+</html>

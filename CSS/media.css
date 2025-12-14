@@ -1,0 +1,19 @@
+@media (max-width:640px)
+{
+    .custom-col-12{
+        flex:  0 0 100% !important ;
+        max-width: 100% !important;
+    }
+    .per{
+    
+     height: 120px;
+  }
+
+
+  .ico{
+    display: none !important;
+  }
+  .pr ,.add span{
+    display: none;
+  }
+}
